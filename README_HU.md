@@ -1,5 +1,48 @@
 # QIDI Box External Spool Fix – magyar útmutató
 
+## Aktuális kiadás
+
+[![Release](https://img.shields.io/badge/Release-v0.2.0--beta-orange)](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/releases/tag/v0.2.0-beta)
+[![Tests](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/actions/workflows/tests.yml/badge.svg?branch=beta)](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/actions)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Firmware](https://img.shields.io/badge/QIDI%20Firmware-1.7.3-blue)
+
+### Letöltés
+
+[v0.2.0-beta telepítőcsomag letöltése](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/releases/tag/v0.2.0-beta)
+
+[Aktuális béta forráskód megtekintése](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/tree/beta)
+
+### Jelenlegi funkciók
+
+- Automatikus telepítés és eltávolítás
+- Automatikus konfigurációs biztonsági mentés
+- SHA256 alapú firmware-kompatibilitási ellenőrzés
+- Fűtőegységek és üresjárati állapot ellenőrzése
+- Dupla telepítés elleni védelem
+- Automatikus visszaállítási kísérlet hiba esetén
+- GitHub Actions: 9/9 sikeres automatizált teszt
+- Magyar és angol dokumentáció
+
+### Kompatibilitás
+
+- Nyomtató: QIDI Plus 4
+- Gyári firmware: 1.7.3
+- QIDI Box: 1 darab
+
+**Kísérleti béta verzió – nem stabil kiadás.**
+
+A javítás egyetlen fizikai nyomtatón került tesztelésre.
+Független hőbiztonsági vizsgálat nem történt.
+
+A main ág a korábbi fejlesztői változatot tartalmazza.
+Az aktuális béta verzióhoz a fenti letöltési linket használd.
+
+A telepítés előtt olvasd el a teljes dokumentációt.
+
+---
+
+
 **v0.1.0-beta – nem hivatalos, kísérleti javítás.**
 
 Egyetlen Plus 4 gépen, egy Box mellett tesztelt kerülőmegoldás. Klipper: `v0.12.0-65-g96ab9069-dirty`. A Qidi firmware pontos verziója még nincs dokumentálva.
