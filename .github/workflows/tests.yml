@@ -1,0 +1,50 @@
+name: Blackthunder Automated Tests
+
+on:
+  push:
+    branches:
+      - main
+      - beta
+      - develop
+  pull_request:
+    branches:
+      - main
+      - beta
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python and installer tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile box_temp_fix.py
+          python -m py_compile check_heaters.py
+          python -m py_compile tests/test_module.py
+          python -m py_compile tests/test_rollback.py
+
+      - name: Check Bash syntax
+        run: |
+          bash -n install.sh
+          bash -n uninstall.sh
+          bash -n common.sh
+
+      - name: Run automated tests
+        run: |
+          python -m unittest discover -s tests -p "test_*.py" -v
