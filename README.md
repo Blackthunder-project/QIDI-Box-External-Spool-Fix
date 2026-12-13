@@ -1,5 +1,45 @@
 # QIDI Box External Spool Fix
 
+## Current Release
+
+[![Release](https://img.shields.io/badge/Release-v0.2.0--beta-orange)](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/releases/tag/v0.2.0-beta)
+[![Tests](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/actions/workflows/tests.yml/badge.svg?branch=beta)](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/actions)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Firmware](https://img.shields.io/badge/QIDI%20Firmware-1.7.3-blue)
+
+### Download
+
+[Download v0.2.0-beta installer package](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/releases/tag/v0.2.0-beta)
+
+[View current beta source code](https://github.com/Blackthunder-project/QIDI-Box-External-Spool-Fix/tree/beta)
+
+### Current features
+
+- Automatic installation and uninstallation
+- Automatic configuration backups
+- SHA256 firmware compatibility checks
+- Heater and printer idle-state checks
+- Automatic rollback attempts
+- GitHub Actions: 9/9 automated tests passed
+- English and Hungarian documentation
+
+### Compatibility
+
+- Printer: QIDI Plus 4
+- Official firmware: 1.7.3
+- QIDI Boxes: Single unit
+
+**Experimental beta - not a stable release.**
+
+Tested on one physical printer.
+Independent thermal safety validation has not been performed.
+
+The main branch contains the earlier development version.
+Use the release link above for the current beta.
+
+---
+
+
 **v0.1.0-beta — experimental, unofficial, not approved by QIDI.**
 
 A workaround for `Internal error on command: BOX_TEMP_SET` and `Unknown config object 'box_stepper  '` when using an external spool with a powered-on QIDI Box.
