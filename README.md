@@ -1,35 +1,31 @@
 # QIDI Box External Spool Fix
 
-**v0.1.0-beta — experimental, unofficial, not approved by QIDI.**
+**v0.2.0-beta — public beta (same executable files as beta.2); unofficial and not approved by QIDI. Do not treat as a stable release.**
 
-A workaround for `Internal error on command: BOX_TEMP_SET` and `Unknown config object 'box_stepper  '` when using an external spool with a powered-on QIDI Box.
+Workaround for `BOX_TEMP_SET VT3=0` causing `Unknown config object 'box_stepper  '` when an external spool is selected with a powered-on QIDI Box.
 
-## Scope
-Observed on one QIDI Plus 4 with one Box, Klipper `v0.12.0-65-g96ab9069-dirty`. Exact QIDI firmware version not yet documented. No other printer or firmware is claimed compatible.
+## Compatibility
+Observed on one QIDI Plus 4, firmware **1.7.3** (operator confirmed), one QIDI Box, Klipper `v0.12.0-65-g96ab9069-dirty`, Python 3.7, ARM64. The four measured firmware file fingerprints are listed in `firmware.sha256`. Matching hashes are necessary for this installer, but not proof of full compatibility. The firmware version is confirmed manually, not detected automatically. Other models, firmware, multiple Boxes and custom firmware are unverified.
 
-The original command is retained for other cases. For a single `VTn=0` parameter, disabled Box, one connected Box, blank string mapping, and existing Box heater object, the module requests a zero target for `heater_box1`. It does not change thermal protection configuration. The proprietary command's complete behavior is unknown; this workaround is not a safety certification. A concurrent drying session may be stopped by the zero target. The module uses internal Klipper APIs and may break on updates.
+The 2067-byte `box_temp_fix.py` is byte-identical to the operator-tested module. It delegates other cases to the original command. When one Box is present, Box use is disabled, a single VT0–VT15 parameter equals `0`, its mapping is blank and the Box heater object exists, it requests a zero target for that heater. Concurrent drying may be interrupted. Thermal protection configuration is not changed, but full proprietary behavior and thermal safety are not independently validated.
 
-## Installation (manual, for experienced testers only)
-Do not install while printing or drying. Keep a working backup and physical access. Until all tests pass, prefer the existing workaround of powering off the Box before starting the printer for external-spool printing. Do not disconnect a Box during printing.
-
-1. Copy `box_temp_fix.py` to your computer. In PowerShell, from that folder, run `scp box_temp_fix.py mks@PRINTER_IP:/home/mks/box_temp_fix.py` (replace PRINTER_IP).
-2. SSH into the printer. Inspect `cat /home/mks/box_temp_fix.py` and confirm your firmware and paths match. If already installed, do not overwrite it.
-3. Run the following only if the module and config section are not already present:
+## Installation and verification
+If the identical fix is already installed and working, no reinstall is needed. Copy the extracted folder to `/home/mks` on the printer. From that folder, as `mks`, with Box powered on, printer idle/cool and all heating and drying off:
 
 ```sh
-python3 -m py_compile /home/mks/box_temp_fix.py
-cp -a /home/mks/printer_data/config/printer.cfg /home/mks/printer.cfg.before_box_temp_fix
-cp /home/mks/box_temp_fix.py /home/mks/klipper/klippy/extras/box_temp_fix.py
-sed -i '1i[box_temp_fix]\n' /home/mks/printer_data/config/printer.cfg
-sudo systemctl restart klipper
+(cd /home/mks && sha256sum --strict -c /home/mks/QIDI-Box-External-Spool-Fix-v0.2.0-beta/firmware.sha256)
+/home/mks/klippy-env/bin/python check_heaters.py http://127.0.0.1:7125
+
 ```
 
-4. Check `curl -s http://127.0.0.1:7125/printer/info` and `grep -a 'BOX_TEMP_FIX:' /home/mks/printer_data/logs/klippy.log | tail -n 10`. Verify ready state and expected installation log. With Box off the module may report inactive if the original command is absent.
-5. Follow the supervised test checklist in TEST_REPORT.md. Stop on any unexpected motion, heating, or error. Do not disable thermal protections.
+Adjust the folder path if necessary. Only after these checks pass and with physical supervision, run `bash install.sh` for a fresh installation. To remove an existing matching installation, run `bash uninstall.sh`. Confirm with uppercase `YES`. Both scripts create private backups and attempt rollback on restart failure. The installer refuses an existing module or section. The uninstaller removes the standalone config section and removes the module only when byte-identical; a differing module is left inactive. Never delete an unknown file. The installer is intentionally restricted to a powered-on single Box; powered-off printing was reported working after reboot on the tested machine. Do not disconnect a Box during printing.
 
-## Removal
-When idle and not drying, remove only the `[box_temp_fix]` line from printer.cfg (the module's section has no options), restart Klipper, and verify ready state. Keep the module file until the config removal and restart succeed. Then remove the added module file if desired. If startup fails immediately after installation, restore the pre-install configuration backup, provided no other settings have changed since that backup, and restart Klipper.
+Check fresh `BOX_TEMP_FIX:` log entries and `/printer/info` ready state. Follow TEST_REPORT.md. Stop on unexpected motion or heating. Do not bypass thermal protection. Do not deliberately induce a failure on the real printer to test rollback.
 
-Firmware updates may remove or invalidate this workaround. Reassess compatibility before reinstalling. Never publish your own printer.cfg, device serials, full logs, credentials or proprietary binaries.
+## Recovery
+If a script reports failed recovery, retain its printed backup directory and stop using the printer. With the printer idle/cool, inspect the current configuration and immediate backup. Restore that backup's `printer.cfg` only if no unrelated settings have changed since the backup; if restoring a previously installed fix, ensure its matching module is present before restarting Klipper. If the printer cannot be made ready, seek qualified support. Firmware updates may invalidate or remove the fix. Never assume compatibility on a new firmware.
 
-See TEST_REPORT.md and README_HU.md.
+Do not publish private backups, printer configuration, credentials, device IDs, logs or proprietary binaries. See README_HU.md, TEST_REPORT.md and INSTALLER_TESTING.md.
+
+## Known observation
+One initial restart displayed “System abnormal”; subsequent restarts and printing succeeded. The cause was not established. Temporary Moonraker 503 errors were observed during service restarts, but causation is unconfirmed. Do not print if a warning persists, the printer is not ready, or the expected fresh activation log is absent with the Box powered on. A missing Box command at startup leaves the module inactive until a Klipper restart; hot-plug behavior is unverified.

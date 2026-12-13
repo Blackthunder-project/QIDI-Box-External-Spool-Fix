@@ -1,0 +1,4 @@
+5365ce78cff4d0e5fb480ee1366addfae227606ee7b28f16d97da3224d490cd3  klipper/klippy/extras/box_extras.so
+36479013701a4d896b15cbb38bc95c2f2616302afcbf23c29dfb74f6de60d5e5  klipper/klippy/extras/box_detect.so
+d3168f9067cf81bad1b5ad86c2219b72de66a5a8d68bea10e141fbe407cda867  klipper/klippy/extras/box_stepper.so
+be0136214cd6939b7152c408990a10afe28f1e5693a1319a6f7c024d27a7b5fa  klipper/klippy/gcode.py
